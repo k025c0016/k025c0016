@@ -1,95 +1,175 @@
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
+/* style.css */
+:root{
+  --accent:#d9534f;
+  --bg:#f7f7f7;
+  --card:#ffffff;
+  --muted:#666;
+  --maxw:900px;
+}
+*{box-sizing:border-box}
+body{
+  font-family: "Noto Sans JP", sans-serif;
+  background:var(--bg);
+  color:#222;
+  margin:0;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  background:transparent;
+}
+/* 共通ヘッダー・フッター */
+.header, .footer{
+  background:var(--card);
+  padding:12px 16px;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+  margin-bottom:12px;
+}
+.header h1{margin:0;font-size:1.2rem;text-align:center}
+.top-link{float:right;font-size:0.9rem;color:var(--accent);text-decoration:none}
+.clearfix::after{content:"";display:block;clear:both}
+
+/* メインカード */
+.card{
+  background:var(--card);
+  padding:14px;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+  margin-bottom:12px;
 }
 
-header {
-  background: #c70000;
-  padding: 15px;
-  text-align: center;
+/* レイアウト用 */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
 }
 
-header a {
-  color: white;
-  text-decoration: none;
+/* メニュー */
+.menu{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.menu a{
+  background:var(--accent);
+  color:#fff;
+  padding:8px 10px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:0.9rem;
 }
 
-nav {
-  background: #333;
+/* ヘッダー内メニュー（右上配置） */
+.header .menu{
+  float:right;
+  margin-top:0;
+  margin-right:0;
 }
 
-nav ul {
-  display: flex;
-  justify-content: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* 写真ギャラリー風（既存） */
+.photos{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.photo{
+  background:#eee;
+  width:calc(33.333% - 5.333px);
+  padding:24px 6px;
+  text-align:center;
+  border-radius:6px;
+  font-size:0.9rem;
+  color:var(--muted);
 }
 
-nav li a {
-  color: white;
-  padding: 10px 20px;
-  display: block;
-  text-decoration: none;
+/* 基本情報リスト */
+.info-list{display:flex;flex-direction:column;gap:8px}
+.info-item{background:#fafafa;padding:10px;border-radius:6px;border:1px solid #eee}
+
+/* 見出しを中央寄せ（最初のおすすめだけ） */
+h2.center{text-align:center}
+
+/* フッター小さめ */
+.footer small{color:var(--muted)}
+
+/* レスポンシブ（必要なら調整） */
+@media(min-width:900px){
+  .grid{grid-template-columns:1fr}
 }
 
-section {
-  background: white;
-  margin: 20px;
-  padding: 20px;
+/* ---------- 追加：画像枠におすすめを表示するためのスタイル ---------- */
+
+/* お店の画像枠をおすすめギャラリーに置き換える */
+.photo-area{
+  background:linear-gradient(180deg,#f8f8f8,#efefef);
+  border-radius:6px;
+  padding:12px;
+  min-height:380px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
 }
 
-.image-box {
-  height: 180px;
-  background: #ddd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
+
+/* .photo-area 内の photos をグリッド表示に変更（見た目を揃える） */
+.photo-area .photos{
+  display:grid;
+  /* 3x3 グリッド：中央セルを大きくする */
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 1fr 2fr 1fr;
+  gap:10px;
+  width:100%;
+  max-width:100%;
+  align-items:stretch;
 }
 
-.menu-list {
-  display: flex;
-  gap: 20px;
+/* 位置クラスで各セルに配置 */
+.photo.tl{ grid-column:1; grid-row:1; }
+.photo.tr{ grid-column:3; grid-row:1; }
+.photo.bl{ grid-column:1; grid-row:3; }
+.photo.br{ grid-column:3; grid-row:3; }
+.photo.center{ grid-column:2; grid-row:2; }
+
+/* 中央をより目立たせるためスタイル調整 */
+.photo.center img{ width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.photo.tl img, .photo.tr img, .photo.bl img, .photo.br img{
+  width:100%; height:100%; object-fit:cover; border-radius:6px;
 }
 
-.menu-item {
-  width: 30%;
-  text-align: center;
-}
-/*ボタン
------------------------------*/
-.menu-btn-{
-    text-align: center;
-    margin-top: 4px 0;
-}
-.menu-btn{
-    display: inline-block;
-    font-size: 1.5rem;
-    background-color: #0bd;
-    color: #fff;
-    border-radius: 8px;
-    padding: .75rem 1.5rem;
-    transition: backgroud-color  1s ease-out 200ms;
-}
-.menu-btn:hover{
-    background-color: #0087a5;
+/* 各サムネイルの見た目 */
+.photo-area .photo{
+  background:#ddd;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 6px;
+  color:var(--muted);
+  font-size:0.95rem;
+  min-height:80px;
 }
 
-.map-box {
-    
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    margin: 20px auto;
+/* 画像を実際に使う場合の img 設定 */
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:6px;
+  display:block;
 }
 
-footer {
-  text-align: center;
-  padding: 10px;
+/* レスポンシブ：900px以下で2列、480px以下で1列 */
+@media (max-width:900px){
+  .photo-area{ min-height:200px; padding:10px; }
+  .photo-area .photos{ grid-template-columns:repeat(2,1fr); gap:8px; }
 }
-/*about中央寄せ*/
-.about{
-    text-align: center;
+@media (max-width:480px){
+  .photo-area .photos{ grid-template-columns:1fr; gap:8px; }
+  .photo-area .photo{ min-height:120px; }
 }
