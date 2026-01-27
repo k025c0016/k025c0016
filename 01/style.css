@@ -15,6 +15,7 @@ body{
   padding:20px;
   display:flex;
   justify-content:center;
+  background-color: rgb(53, 47, 47);
 }
 .container{
   width:100%;
@@ -28,8 +29,9 @@ body{
   border-radius:8px;
   box-shadow:0 1px 3px rgba(0,0,0,0.06);
   margin-bottom:12px;
+  background-color: #fce1e1bd;
 }
-.header h1{margin:0;font-size:1.2rem;text-align:center}
+.header h1{margin:0;font-size:3rem;text-align:center}
 .top-link{float:right;font-size:0.9rem;color:var(--accent);text-decoration:none}
 .clearfix::after{content:"";display:block;clear:both}
 
@@ -40,6 +42,11 @@ body{
   border-radius:8px;
   box-shadow:0 1px 3px rgba(0,0,0,0.06);
   margin-bottom:12px;
+  border:4px solid #64ff21;
+    box-shadow:
+    0 2px 6px rgba(0,0,0,0.15),
+    inset 0 0 0 3px #1c27ff;
+    background-color: #e1ff49;
 }
 
 /* レイアウト用 */
@@ -173,3 +180,111 @@ h2.center{text-align:center}
   .photo-area .photos{ grid-template-columns:1fr; gap:8px; }
   .photo-area .photo{ min-height:120px; }
 }
+/* クロス全体をセンター＆大型化 */
+.cross-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:80vh;
+}
+
+/* クロス用テーブル */
+.cross-table{
+  width:900px;              /* 全体サイズ */
+  border-collapse:collapse;
+  /* table-layout:fixed; */
+}
+
+/* 全マス共通 */
+.cross-table td{
+  /* width:33.33%; */
+  width: 300px;
+  padding:20px;
+  /* text-align:center; */
+  vertical-align:middle;
+}
+
+/* 写真枠 */
+.cross-table .photo{
+  background:#e0e0e0;
+  border-radius:16px;
+
+  /* 縦横比を固定（←ここが重要） */
+  aspect-ratio: 3 / 5;
+
+  /* display:flex;
+  align-items:center;
+  justify-content:center; */
+}
+
+
+
+/* 空白マス */
+.cross-table .empty{
+  background:transparent;
+}
+
+/* 画像設定（引き伸ばさない） */
+.cross-table img{
+  width:100%;
+  height:100%;
+  /* object-fit:contain; */
+  border-radius:12px;
+  /* display:block; */
+}
+
+.td1 {
+  text-align: right;
+}
+
+.td3 {
+  text-align: left;
+}
+
+body{
+  margin:0;
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+/* 画面中央に配置 */
+.notice-wrap{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* 白い掲示板 */
+.notice-box{
+  background:#fff;
+  width:80%;
+  max-width:900px;
+  padding:60px 40px;
+  text-align:center;
+  border:6px solid red;
+  box-sizing:border-box;
+}
+
+/* タイトル */
+.notice-title{
+  color:red;
+  font-size:48px;
+  margin-bottom:40px;
+  letter-spacing:2px;
+}
+
+/* 本文 */
+.notice-box p{
+  font-family: "New Tegomin", serif;
+  font-size:26px;
+  line-height:1.8;
+  margin:40px 0;
+  font-weight:600;
+}
+
+.reggae-one-regular {
+  font-family: "Reggae One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
